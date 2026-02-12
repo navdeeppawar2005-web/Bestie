@@ -59,7 +59,10 @@ img {
 }
 
 .yes { background: #ff4d6d; color: white; }
-.no { background: #ccc; position: absolute; }
+.no { 
+    background: #ccc; 
+    position: absolute; 
+}
 
 #typing {
     margin-top: 15px;
@@ -81,6 +84,8 @@ img {
 video {
     width: 100%;
     border-radius: 15px;
+    opacity: 1;
+    transition: opacity 1s ease-in-out;
 }
 
 canvas {
@@ -208,23 +213,43 @@ function animate(){
     requestAnimationFrame(animate);
 }
 
-// VIDEO SLIDESHOW LOOP
-let videos = ["video1.mp4", "video2.mp4", "video3.mp4","video4.mp4","video5.mp4","video6.mp4","video7.mp4","video8.mp4"];
+// VIDEO SLIDESHOW WITH SMOOTH FADE
+let videos = [
+    "video1.mp4",
+    "video2.mp4",
+    "video3.mp4",
+    "video4.mp4",
+    "video5.mp4",
+    "video6.mp4",
+    "video7.mp4",
+    "video8.mp4"
+];
+
 let currentVideo = 0;
 
-function playVideo(){
-    let videoPlayer = document.getElementById("slideshowVideo");
-    videoPlayer.src = videos[currentVideo];
-    videoPlayer.play();
+function playVideo() {
+    const videoPlayer = document.getElementById("slideshowVideo");
 
-    videoPlayer.onended = function(){
+    // Fade out
+    videoPlayer.style.opacity = 0;
+
+    setTimeout(() => {
+        videoPlayer.src = videos[currentVideo];
+        videoPlayer.play();
+
+        // Fade in
+        videoPlayer.style.opacity = 1;
+
         currentVideo++;
-        if(currentVideo >= videos.length){
+        if (currentVideo >= videos.length) {
             currentVideo = 0;
         }
-        playVideo();
-    };
+    }, 1000);
 }
+
+document.getElementById("slideshowVideo").addEventListener("ended", function () {
+    playVideo();
+});
 
 </script>
 
