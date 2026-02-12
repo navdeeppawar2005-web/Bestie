@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Muskan 💖</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Comic Sans MS', cursive;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+}
+
+#loginScreen {
+    text-align: center;
+}
+
+input {
+    padding: 10px;
+    border-radius: 20px;
+    border: none;
+    outline: none;
+}
+
+button {
+    padding: 10px 20px;
+    border-radius: 25px;
+    border: none;
+    cursor: pointer;
+    margin: 10px;
+    font-size: 16px;
+}
+
+#mainContent {
+    display: none;
+    text-align: center;
+    background: white;
+    padding: 20px;
+    border-radius: 20px;
+    width: 90%;
+    max-width: 400px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    position: relative;
+}
+
+img {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-top: 10px;
+    border: 4px solid #ff4d6d;
+}
+
+.yes { background: #ff4d6d; color: white; }
+.no { background: #ccc; position: absolute; }
+
+#typing {
+    margin-top: 15px;
+    font-size: 16px;
+    color: #ff4d6d;
+    min-height: 40px;
+}
+
+#countdown {
+    margin-top: 10px;
+    font-size: 14px;
+}
+
+#videoSlideshow {
+    display: none;
+    margin-top: 15px;
+}
+
+video {
+    width: 100%;
+    border-radius: 15px;
+}
+
+canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+}
+</style>
+</head>
+
+<body>
+
+<div id="loginScreen">
+    <h2>Enter Password to Open 💌</h2>
+    <input type="password" id="password" placeholder="Enter password">
+    <br>
+    <button onclick="checkPassword()">Unlock 💖</button>
+</div>
+
+<div id="mainContent">
+    <h2>Muskan 💕</h2>
+    <img src="muskan.jpg" alt="Muskan">
+
+    <h3>Will You Be My Best Friend? 💖</h3>
+    <button class="yes" onclick="celebrate()">Yes 💕</button>
+    <button class="no" id="noBtn">No 😢</button>
+
+    <div id="typing"></div>
+    <div id="countdown"></div>
+
+    <div id="videoSlideshow">
+        <video id="slideshowVideo" autoplay muted></video>
+    </div>
+</div>
+
+<canvas id="confetti"></canvas>
+
+<script>
+
+// PASSWORD CHECK
+function checkPassword() {
+    const pass = document.getElementById("password").value;
+    if(pass === "BEHEN") {
+        document.getElementById("loginScreen").style.display = "none";
+        document.getElementById("mainContent").style.display = "block";
+        startTyping();
+        startCountdown();
+    } else {
+        alert("Wrong Password 😢");
+    }
+}
+
+// MOVING NO BUTTON
+const noBtn = document.getElementById("noBtn");
+noBtn.addEventListener("mouseover", function() {
+    noBtn.style.left = Math.random() * (window.innerWidth - 100) + "px";
+    noBtn.style.top = Math.random() * (window.innerHeight - 50) + "px";
+});
+
+// TYPING EFFECT
+function startTyping() {
+    const text = "Muskan, you are my forever bestie 💖 Thank you for always being there ✨";
+    let i = 0;
+    function type() {
+        if(i < text.length){
+            document.getElementById("typing").innerHTML += text.charAt(i);
+            i++;
+            setTimeout(type, 50);
+        }
+    }
+    type();
+}
+
+// COUNTDOWN TO 21 NOVEMBER
+function startCountdown() {
+    let birthday = new Date(new Date().getFullYear(), 10, 21);
+    if(new Date() > birthday){
+        birthday.setFullYear(birthday.getFullYear()+1);
+    }
+
+    setInterval(() => {
+        const diff = birthday - new Date();
+        const days = Math.floor(diff / (1000*60*60*24));
+        const hours = Math.floor((diff / (1000*60*60)) % 24);
+        const mins = Math.floor((diff / (1000*60)) % 60);
+
+        document.getElementById("countdown").innerHTML =
+        "Countdown to 21 November 🎂: " +
+        days + " Days " + hours + " Hours " + mins + " Minutes";
+    }, 1000);
+}
+
+// CONFETTI
+const canvas = document.getElementById("confetti");
+const ctx = canvas.getContext("2d");
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let pieces = [];
+
+function celebrate(){
+    for(let i=0;i<150;i++){
+        pieces.push({
+            x: Math.random()*canvas.width,
+            y: Math.random()*canvas.height,
+            size: Math.random()*10,
+            speed: Math.random()*3+2
+        });
+    }
+    animate();
+
+    document.getElementById("videoSlideshow").style.display = "block";
+    playVideo();
+}
+
+function animate(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    pieces.forEach(p=>{
+        ctx.fillStyle = "hsl(" + Math.random()*360 + ",100%,50%)";
+        ctx.fillRect(p.x,p.y,p.size,p.size);
+        p.y += p.speed;
+        if(p.y > canvas.height) p.y = 0;
+    });
+    requestAnimationFrame(animate);
+}
+
+// VIDEO SLIDESHOW LOOP
+let videos = ["video1.mp4", "video2.mp4", "video3.mp4","video4.mp4","video5.mp4","video6.mp4","video7.mp4","video8.mp4"];
+let currentVideo = 0;
+
+function playVideo(){
+    let videoPlayer = document.getElementById("slideshowVideo");
+    videoPlayer.src = videos[currentVideo];
+    videoPlayer.play();
+
+    videoPlayer.onended = function(){
+        currentVideo++;
+        if(currentVideo >= videos.length){
+            currentVideo = 0;
+        }
+        playVideo();
+    };
+}
+
+</script>
+
+</body>
+</html>
